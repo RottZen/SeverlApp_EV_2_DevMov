@@ -1,5 +1,6 @@
 package com.example.severlapp_cenamad.repository
 
+import com.example.myapplication.api.RetrofitClient
 import com.example.severlapp_cenamad.models.LineaInvestigacion
 import com.example.severlapp_cenamad.models.Investigador
 import com.example.severlapp_cenamad.models.Proyecto
@@ -7,7 +8,9 @@ import com.example.severlapp_cenamad.models.Publicacion
 
 object Repository {
 
-    val lineas: List<LineaInvestigacion> = listOf(
+    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
+    @Volatile
+    var lineas: List<LineaInvestigacion> = listOf(
         LineaInvestigacion(
             id = 1,
             titulo = "Bioproductos y Biorrefinería",
@@ -24,28 +27,57 @@ object Repository {
             descripcion = "Monitoreo mediante sensores, modelamiento de crecimiento y optimización de la cadena de suministro forestal."
         )
     )
+        private set
 
-    val investigadores: List<Investigador> = listOf(
+    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
+    @Volatile
+    var investigadores: List<Investigador> = listOf(
         Investigador(id = 101, idLinea = 1, nombre = "Dra. Sofía Soto", especialidad = "Química de Polímeros y Lignina"),
         Investigador(id = 102, idLinea = 1, nombre = "Dr. Marcelo Tapia", especialidad = "Biomateriales e Nano-celulosa"),
         Investigador(id = 103, idLinea = 2, nombre = "Ing. Carlos Mendoza", especialidad = "Ingeniería Estructural y Paneles CLT"),
         Investigador(id = 104, idLinea = 2, nombre = "Dra. Valentina Rojas", especialidad = "Eficiencia Energética y Hábitat"),
         Investigador(id = 105, idLinea = 3, nombre = "Dr. Esteban Silva", especialidad = "Geoinformática y Biomasa Forestal")
     )
+        private set
 
-    val proyectos: List<Proyecto> = listOf(
+    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
+    @Volatile
+    var proyectos: List<Proyecto> = listOf(
         Proyecto(id = 201, idInvestigador = 101, titulo = "Proyecto Alpha: Resinas Ecológicas libres de Formaldehído", anio = 2024, estado = "En Ejecución"),
         Proyecto(id = 202, idInvestigador = 102, titulo = "Aislamiento Térmico mediante Aerogeles de Celulosa", anio = 2023, estado = "Finalizado"),
         Proyecto(id = 203, idInvestigador = 103, titulo = "Sistema de Conexiones Sísmicas para Edificios de Madera en Altura", anio = 2024, estado = "En Ejecución"),
         Proyecto(id = 204, idInvestigador = 104, titulo = "Prototipo de Vivienda Social Sustentable de Huella Cero", anio = 2022, estado = "Finalizado"),
         Proyecto(id = 205, idInvestigador = 105, titulo = "Sistema EcoForest: Monitoreo Satelital de Captura de Carbono", anio = 2023, estado = "En Ejecución")
     )
+        private set
 
-    val publicaciones: List<Publicacion> = listOf(
+    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
+    @Volatile
+    var publicaciones: List<Publicacion> = listOf(
         Publicacion(id = 301, idProyecto = 201, titulo = "Informe Técnico: Evaluación de Resinas a Base de Lignina", autor = "Dra. Sofía Soto", anio = 2024, requiereToken = true),
         Publicacion(id = 302, idProyecto = 203, titulo = "Manual de Diseño Estructural en Madera Contralaminada (CLT)", autor = "Ing. Carlos Mendoza", anio = 2024, requiereToken = true),
         Publicacion(id = 303, idProyecto = 205, titulo = "Guía Metodológica de Estimación de Biomasa con Datos LIDAR", autor = "Dr. Esteban Silva", anio = 2023, requiereToken = false)
     )
+        private set
+
+    /**
+     * Descarga las 4 listas desde la API. Si alguna falla (sin internet, servidor caído)
+     * no cambia nada y se siguen usando los datos locales. Devuelve true si todo salió bien.
+     */
+    suspend fun cargarDesdeApi(): Boolean = try {
+        val api = RetrofitClient.api
+        val nuevasLineas = api.getLineas()
+        val nuevosInvestigadores = api.getInvestigadores()
+        val nuevosProyectos = api.getProyectos()
+        val nuevasPublicaciones = api.getPublicaciones()
+        lineas = nuevasLineas
+        investigadores = nuevosInvestigadores
+        proyectos = nuevosProyectos
+        publicaciones = nuevasPublicaciones
+        true
+    } catch (e: Exception) {
+        false
+    }
 
     fun getLineaById(id: Int): LineaInvestigacion? = lineas.find { it.id == id }
     fun getInvestigadoresByLinea(idLinea: Int): List<Investigador> = investigadores.filter { it.idLinea == idLinea }

@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +41,9 @@ fun HomeScreen(
 ) {
     val viewModel: HomeViewModel = viewModel()
     val uiState = viewModel.uiState
+
+    // Pide los datos a la API una sola vez al abrir el Home
+    LaunchedEffect(Unit) { viewModel.cargarDatos() }
 
     Column(
         modifier = Modifier
@@ -76,6 +80,15 @@ fun HomeScreen(
                 .fillMaxWidth()
                 .padding(bottom = 12.dp)
         )
+
+        if (uiState.sinConexion) {
+            Text(
+                text = "Sin conexión con el servidor: mostrando datos locales",
+                color = MaterialTheme.colorScheme.error,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+        }
 
         // Tarjeta 8: acceso a los gráficos de indicadores
         Button(
