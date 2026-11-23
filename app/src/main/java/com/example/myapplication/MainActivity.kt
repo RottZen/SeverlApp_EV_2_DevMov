@@ -17,7 +17,6 @@ import com.example.severlapp_cenamad.ui.theme.SeverlApp_CENAMADTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Íconos claros en la barra de estado y de navegación, porque el fondo es negro
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)

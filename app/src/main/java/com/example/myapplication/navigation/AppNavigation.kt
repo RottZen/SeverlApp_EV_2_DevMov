@@ -20,25 +20,20 @@ fun AppNavigation() {
         navController = navController,
         startDestination = Screen.Home.route
     ) {
-        // Pantalla Principal (Home)
         composable(route = Screen.Home.route) {
             HomeScreen(
                 onLineaClick = { idLinea ->
-                    // Navega a detalle de línea pasando el ID (Tarjeta 6)
                     navController.navigate(Screen.DetalleLinea.createRoute(idLinea))
                 },
                 onProyectoClick = { idProyecto ->
-                    // Navega a detalle del proyecto y validación de E-Token (Tarjeta 7)
                     navController.navigate(Screen.DetalleProyecto.createRoute(idProyecto))
                 },
                 onIndicadoresClick = {
-                    // Navega a los gráficos de indicadores (Tarjeta 8)
                     navController.navigate(Screen.Indicadores.route)
                 }
             )
         }
 
-        // Pantalla de Detalle de Línea (Tarjeta 5 y 6)
         composable(
             route = Screen.DetalleLinea.route,
             arguments = listOf(navArgument("idLinea") { type = NavType.IntType })
@@ -47,13 +42,11 @@ fun AppNavigation() {
             DetalleLineaScreen(
                 idLinea = idLinea,
                 onProyectoClick = { idProyecto ->
-                    // Navegación hacia la tarjeta de E-Token (Tarjeta 7)
                     navController.navigate(Screen.DetalleProyecto.createRoute(idProyecto))
                 }
             )
         }
 
-        // Pantalla de Detalle de Proyecto y Simulación E-Token (Tarjeta 7)
         composable(
             route = Screen.DetalleProyecto.route,
             arguments = listOf(navArgument("idProyecto") { type = NavType.IntType })
@@ -67,7 +60,6 @@ fun AppNavigation() {
             )
         }
 
-        // Pantalla de Indicadores con gráficos (Tarjeta 8)
         composable(route = Screen.Indicadores.route) {
             PantallaIndicadores(onBackClick = { navController.popBackStack() })
         }

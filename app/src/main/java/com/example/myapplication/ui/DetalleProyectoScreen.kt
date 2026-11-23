@@ -61,7 +61,6 @@ fun DetalleProyectoScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Botón de navegación hacia atrás
         TextButton(
             onClick = onBackClick,
             modifier = Modifier.padding(bottom = 8.dp)
@@ -82,7 +81,6 @@ fun DetalleProyectoScreen(
             return@Column
         }
 
-        // Encabezado del Proyecto
         Text(
             text = "Detalle del Proyecto",
             fontSize = 13.sp,
@@ -98,7 +96,6 @@ fun DetalleProyectoScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Ficha del Proyecto e Investigador
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
@@ -143,7 +140,6 @@ fun DetalleProyectoScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Estado del E-Token y Persistencia
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
@@ -189,7 +185,6 @@ fun DetalleProyectoScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Listado de Documentos y Publicaciones
         Text(
             text = "Publicaciones y Descargas",
             fontSize = 16.sp,
@@ -244,7 +239,6 @@ fun DetalleProyectoScreen(
         }
     }
 
-    // Modal AlertDialog para validación de E-Token (Tarjeta 7)
     if (uiState.mostrarModal) {
         AlertDialog(
             onDismissRequest = viewModel::dismissTokenDialog,

@@ -24,7 +24,6 @@ class HomeViewModel : ViewModel() {
 
     private var datosSolicitados = false
 
-    /** Descarga los datos de la API (una sola vez) y refresca la lista según el buscador. */
     fun cargarDatos() {
         if (datosSolicitados) return
         datosSolicitados = true

@@ -8,7 +8,6 @@ import com.example.severlapp_cenamad.models.Publicacion
 
 object Repository {
 
-    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
     @Volatile
     var lineas: List<LineaInvestigacion> = listOf(
         LineaInvestigacion(
@@ -29,41 +28,34 @@ object Repository {
     )
         private set
 
-    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
     @Volatile
     var investigadores: List<Investigador> = listOf(
-        Investigador(id = 101, idLinea = 1, nombre = "Dra. Sofía Soto", especialidad = "Química de Polímeros y Lignina"),
-        Investigador(id = 102, idLinea = 1, nombre = "Dr. Marcelo Tapia", especialidad = "Biomateriales e Nano-celulosa"),
-        Investigador(id = 103, idLinea = 2, nombre = "Ing. Carlos Mendoza", especialidad = "Ingeniería Estructural y Paneles CLT"),
-        Investigador(id = 104, idLinea = 2, nombre = "Dra. Valentina Rojas", especialidad = "Eficiencia Energética y Hábitat"),
-        Investigador(id = 105, idLinea = 3, nombre = "Dr. Esteban Silva", especialidad = "Geoinformática y Biomasa Forestal")
+        Investigador(id = 1, idLinea = 1, nombre = "Dra. Sofía Soto", especialidad = "Química de Polímeros y Lignina"),
+        Investigador(id = 2, idLinea = 1, nombre = "Dr. Marcelo Tapia", especialidad = "Biomateriales e Nano-celulosa"),
+        Investigador(id = 3, idLinea = 2, nombre = "Ing. Carlos Mendoza", especialidad = "Ingeniería Estructural y Paneles CLT"),
+        Investigador(id = 4, idLinea = 2, nombre = "Dra. Valentina Rojas", especialidad = "Eficiencia Energética y Hábitat"),
+        Investigador(id = 5, idLinea = 3, nombre = "Dr. Esteban Silva", especialidad = "Geoinformática y Biomasa Forestal")
     )
         private set
 
-    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
     @Volatile
     var proyectos: List<Proyecto> = listOf(
-        Proyecto(id = 201, idInvestigador = 101, titulo = "Proyecto Alpha: Resinas Ecológicas libres de Formaldehído", anio = 2024, estado = "En Ejecución"),
-        Proyecto(id = 202, idInvestigador = 102, titulo = "Aislamiento Térmico mediante Aerogeles de Celulosa", anio = 2023, estado = "Finalizado"),
-        Proyecto(id = 203, idInvestigador = 103, titulo = "Sistema de Conexiones Sísmicas para Edificios de Madera en Altura", anio = 2024, estado = "En Ejecución"),
-        Proyecto(id = 204, idInvestigador = 104, titulo = "Prototipo de Vivienda Social Sustentable de Huella Cero", anio = 2022, estado = "Finalizado"),
-        Proyecto(id = 205, idInvestigador = 105, titulo = "Sistema EcoForest: Monitoreo Satelital de Captura de Carbono", anio = 2023, estado = "En Ejecución")
+        Proyecto(id = 1, idInvestigador = 1, titulo = "Proyecto Alpha: Resinas Ecológicas libres de Formaldehído", anio = 2024, estado = "En Ejecución"),
+        Proyecto(id = 2, idInvestigador = 2, titulo = "Aislamiento Térmico mediante Aerogeles de Celulosa", anio = 2023, estado = "Finalizado"),
+        Proyecto(id = 3, idInvestigador = 3, titulo = "Sistema de Conexiones Sísmicas para Edificios de Madera en Altura", anio = 2024, estado = "En Ejecución"),
+        Proyecto(id = 4, idInvestigador = 4, titulo = "Prototipo de Vivienda Social Sustentable de Huella Cero", anio = 2022, estado = "Finalizado"),
+        Proyecto(id = 5, idInvestigador = 5, titulo = "Sistema EcoForest: Monitoreo Satelital de Captura de Carbono", anio = 2023, estado = "En Ejecución")
     )
         private set
 
-    // Datos locales de respaldo; se reemplazan por los de la API al llamar a cargarDesdeApi()
     @Volatile
     var publicaciones: List<Publicacion> = listOf(
-        Publicacion(id = 301, idProyecto = 201, titulo = "Informe Técnico: Evaluación de Resinas a Base de Lignina", autor = "Dra. Sofía Soto", anio = 2024, requiereToken = true),
-        Publicacion(id = 302, idProyecto = 203, titulo = "Manual de Diseño Estructural en Madera Contralaminada (CLT)", autor = "Ing. Carlos Mendoza", anio = 2024, requiereToken = true),
-        Publicacion(id = 303, idProyecto = 205, titulo = "Guía Metodológica de Estimación de Biomasa con Datos LIDAR", autor = "Dr. Esteban Silva", anio = 2023, requiereToken = false)
+        Publicacion(id = 1, idProyecto = 1, titulo = "Informe Técnico: Evaluación de Resinas a Base de Lignina", autor = "Dra. Sofía Soto", anio = 2024, requiereToken = true),
+        Publicacion(id = 2, idProyecto = 3, titulo = "Manual de Diseño Estructural en Madera Contralaminada (CLT)", autor = "Ing. Carlos Mendoza", anio = 2024, requiereToken = true),
+        Publicacion(id = 3, idProyecto = 5, titulo = "Guía Metodológica de Estimación de Biomasa con Datos LIDAR", autor = "Dr. Esteban Silva", anio = 2023, requiereToken = false)
     )
         private set
 
-    /**
-     * Descarga las 4 listas desde la API. Si alguna falla (sin internet, servidor caído)
-     * no cambia nada y se siguen usando los datos locales. Devuelve true si todo salió bien.
-     */
     suspend fun cargarDesdeApi(): Boolean = try {
         val api = RetrofitClient.api
         val nuevasLineas = api.getLineas()

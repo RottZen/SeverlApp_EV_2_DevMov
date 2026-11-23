@@ -7,7 +7,6 @@ import com.example.severlapp_cenamad.models.Publicacion
 
 object Repository {
 
-    // 1. LÍNEAS DE INVESTIGACIÓN
     val lineas: List<LineaInvestigacion> = listOf(
         LineaInvestigacion(
             id = 1,
@@ -26,7 +25,6 @@ object Repository {
         )
     )
 
-    // 2. INVESTIGADORES
     val investigadores: List<Investigador> = listOf(
         Investigador(
             id = 101,
@@ -60,7 +58,6 @@ object Repository {
         )
     )
 
-    // 3. PROYECTOS
     val proyectos: List<Proyecto> = listOf(
         Proyecto(
             id = 201,
@@ -127,7 +124,6 @@ object Repository {
         )
     )
 
-    // MÉTODOS DE CONSULTA Y NAVEGACIÓN RELACIONA
     fun getLineaById(id: Int): LineaInvestigacion? = lineas.find { it.id == id }
 
     fun getInvestigadoresByLinea(idLinea: Int): List<Investigador> =
@@ -143,7 +139,6 @@ object Repository {
     fun getPublicacionesByProyecto(idProyecto: Int): List<Publicacion> =
         publicaciones.filter { it.idProyecto == idProyecto }
 
-    // Búsqueda en tiempo real por datos del proyecto y su contexto de investigación.
     fun buscarProyectos(query: String): List<Proyecto> {
         val termino = query.trim()
         if (termino.isEmpty()) return proyectos

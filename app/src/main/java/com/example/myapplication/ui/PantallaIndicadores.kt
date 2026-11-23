@@ -45,7 +45,6 @@ fun GraficoBarrasProyectosPorLinea(
         modifier = modifier
             .fillMaxWidth()
             .height(280.dp),
-        // factory: se ejecuta una sola vez; aquí va la configuración estática
         factory = { context ->
             BarChart(context).apply {
                 description.isEnabled = false

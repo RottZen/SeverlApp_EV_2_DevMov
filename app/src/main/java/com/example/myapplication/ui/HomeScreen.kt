@@ -42,7 +42,6 @@ fun HomeScreen(
     val viewModel: HomeViewModel = viewModel()
     val uiState = viewModel.uiState
 
-    // Pide los datos a la API una sola vez al abrir el Home
     LaunchedEffect(Unit) { viewModel.cargarDatos() }
 
     Column(
@@ -50,7 +49,6 @@ fun HomeScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Título a la izquierda y logo a la derecha
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -90,7 +88,6 @@ fun HomeScreen(
             )
         }
 
-        // Tarjeta 8: acceso a los gráficos de indicadores
         Button(
             onClick = onIndicadoresClick,
             modifier = Modifier

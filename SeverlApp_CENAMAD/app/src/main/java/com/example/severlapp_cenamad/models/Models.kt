@@ -1,8 +1,5 @@
 package com.example.severlapp_cenamad.models
 
-/**
- * Entidades para CENAMAD Explorer (MVP)
- */
 
 data class LineaInvestigacion(
     val id: Int,

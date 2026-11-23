@@ -53,7 +53,6 @@ fun DetalleLineaScreen(
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        // Sección de Investigadores (LazyRow horizontal)[cite: 2]
         Text(
             text = "Investigadores",
             fontSize = 16.sp,
@@ -72,7 +71,6 @@ fun DetalleLineaScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Sección de Proyectos y publicaciones (LazyColumn vertical)[cite: 2]
         Text(
             text = "Proyectos y publicaciones",
             fontSize = 16.sp,
